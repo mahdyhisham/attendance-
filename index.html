@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="row">
+      <label>Employee name<input type="text" id="name" placeholder="Name"></label>
+      <label>Code<input type="text" id="code" placeholder="e.g. 2932" inputmode="numeric"></label>
+      <button class="p" id="bLogin">Save</button>
+    </div>
+    <div class="msg" id="m1"></div>
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="card">
+      <p class="welcome" id="welcome"></p>
+      <div class="row">
+        <label>Date<input type="date" id="date"></label>
+        <label>Start<input type="time" id="start"></label>
+        <label>End<input type="time" id="end"></label>
+        <label class="chk"><input type="checkbox" id="perm"> Permission</label>
+        <button class="p" id="bSave">Save</button>
+        <button id="bCancel" class="hidden">Cancel edit</button>
+      </div>
+      <div class="row gap-top">
+        <button data-t="annual">Annual</button>
+        <button data-t="dayoff">Day off</button>
+        <button data-t="unpaid">Unpaid</button>
+        <span class="sub">These mark the selected date as a leave day.</span>
+      </div>
+      <div class="msg" id="m2"></div>
+    </div>
+
+    <div class="card">
+      <div class="bar">
+        <button id="pPrev">‹ Prev</button>
+        <strong id="plabel"></strong>
+        <button id="pNext">Next ›</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>No</th><th>Date</th><th>Day</th><th>Start work</th><th>End work</th><th>Total hours</th><th>Overtime</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="tot" id="tot"></div>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
