@@ -1,0 +1,48 @@
+ATTENDANCE APP - WHERE TO CHANGE THINGS
+=======================================
+Run:  double-click start.bat  ->  http://127.0.0.1:8000
+After ANY change:  save the file, then press Ctrl+F5 in the browser.
+After changing server.py:  close the black window and run start.bat again.
+Always keep a backup copy of Attendance.xlsx before testing changes.
+
+FILES
+  index.html  = the page structure (boxes, buttons, table headings)
+  style.css   = colors, sizes, widths
+  script.js   = what the page does (clock, save, table, totals)
+  server.py   = reads/writes Attendance.xlsx and does the calculations
+  Attendance.xlsx = your database (created on first run)
+
+COMMON CHANGES
+  Start of work month (25 -> other day) .... script.js line 2  (PS)   AND  server.py line 24 (PERIOD_START_DAY). Change BOTH.
+  Default start / end time ................. script.js line 3
+  Required hours (8 / Thursday 6) .......... server.py lines 21-22
+  Overtime factor (1.5) .................... server.py line 23  AND label text in script.js line 4
+  Which day is the 6-hour day .............. server.py, function required_hours (line ~49): weekday()==3 is Thursday (Mon=0 ... Sun=6)
+  Excel column names / order ............... server.py HEAD (line ~31) and the rows built inside save_all (line ~166)
+  Text written for leave days in Excel ..... server.py LABEL (line 30)
+  Port number .............................. server.py line 18
+
+LOOK AND FEEL (style.css)
+  Colors (Annual / Day off / Unpaid) ....... lines 4 and 10  (--annual, --dayoff, --unpaid) - light and dark mode
+  Page width ............................... line 15 (.wrap max-width)
+  Table row tint for leave days ............ lines 46-48 (tr.annual / tr.dayoff / tr.unpaid)
+  Colored tags in the table ................ lines 50-52 (.tag.annual ...)
+  Colored Annual/Day off/Unpaid buttons .... lines 37-39 (.lv.annual ...)
+  Clock window look ........................ from line 60 (.modal, .tpbox, #tpDial)
+
+BEHAVIOUR (script.js)
+  Table columns shown ...................... function render() line 46 (the <td> cells) + the <th> list in index.html line 50
+  Totals line (Days worked, Overtime...) ... end of render()
+  Clock picker ............................. section "clock picker": drawClock() line 86
+  After save -> next day ................... function entry() line 143 (nextDay)
+  Remember name and code ................... lines ~186-192 (store.get / store.set)
+  Leave button names ....................... LEAVE list line 45 + buttons in index.html lines 33-35
+
+EXAMPLES
+  Add a new leave type "Sick":
+    1) index.html: add <button class="lv sick" data-t="sick">Sick</button>
+    2) style.css: add --sick color + .lv.sick, .tag.sick, tr.sick (copy the annual lines)
+    3) script.js: add sick: 'Sick leave' to LEAVE
+    4) server.py: add 'sick' to LABEL, and add 'sick' to the two lists ('work','annual','dayoff','unpaid') in load_all and op_save
+  Add a new Excel column:
+    server.py -> HEAD, WIDTHS, and the row lists in save_all; if the page must show it, add it in render() and index.html header.

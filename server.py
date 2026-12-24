@@ -21,7 +21,7 @@ PORT = 8000
 NORMAL_HOURS = 8        # required hours on a normal day
 THURSDAY_HOURS = 6      # required hours on Thursday
 OT_FACTOR = 1.5         # overtime multiplier
-PERIOD_START_DAY = 26   # a month runs from the 26th to the 25th of the next month
+PERIOD_START_DAY = 25   # a month runs from the 25th to the 24th of the next month
 # -----------------------------------------
 
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -246,12 +246,15 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def reply(self, obj, code=200):
         data = json.dumps(obj, ensure_ascii=False).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(data)))
-        self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(data)
 
@@ -291,4 +294,11 @@ if __name__ == '__main__':
     print('Database file:', DB)
     print('Keep this window open while you use the site. Press Ctrl+C to stop.')
     threading.Timer(1, lambda: webbrowser.open(url)).start()
-    ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+    try:
+        srv = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
+    except OSError:
+        print('\nPort %d is already in use. An OLD copy of the server is still running.' % PORT)
+        print('Close the other black window (or restart the PC), then start again.')
+        input('Press Enter to close...')
+        raise SystemExit(1)
+    srv.serve_forever()
